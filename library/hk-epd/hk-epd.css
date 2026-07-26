@@ -1,0 +1,174 @@
+.widget--hk-epd {
+}
+
+.widget--hk-epd p {
+  margin: 0;
+  font-size: 1.2em;
+}
+
+.widget--hk-epd pre {
+  border: 3px solid #e3e3e3;
+  background: lightyellow;
+  padding: 10px;
+}
+
+.widget--hk-epd .say-hello {
+  font-size: 2em;
+}
+.grid-columns {
+  display: grid;
+  grid-auto-flow: column;
+  grid-gap: 10px;
+  justify-content: start;
+}
+
+.grid-columns__label grid-columns__label--right {
+  min-width: 100px;
+  text-align: end;
+}
+.grid-columns__label {
+  align-content: center;
+  padding-left: 10px;
+  min-width: 85px;
+  width: 5%;
+}
+.row {
+  display: flex;
+  height: 50px;
+  margin-bottom: 1px;
+  margin-top: 2px;
+}
+
+
+.container {
+  display: flex; /* 使用 Flexbox 布局 */
+  /*height: 100vh;  设置容器高度为视口高度 */
+  height: auto;
+  width: 100%;
+  padding-left: 0px!important;
+  padding-right: 0px!important;
+  margin-right: 0px!important;
+  margin-left: 0px!important;
+  max-width: none!important;
+}
+
+.left-side {
+  flex: 0 0 12%; /* 左侧小一点*/
+  background-color: rgb(105, 151, 207); /* 背景色 */
+  color: black; /* 字体颜色 */
+  padding: 5px; /* 内边距 */
+  border-top: 3px solid rgb(255, 255, 255);    /* 上边框 */
+  border-left: 3px solid rgb(255, 255, 255);   /* 左边框 */
+  border-bottom: 3px solid rgb(255, 255, 255);  /* 下边框 */
+  border-right: none;
+}
+
+.neo_tab {
+  font-size: 14px!important;
+  color:black!important;
+}
+
+.right-side {
+  display: flex;
+  flex-direction: column; /* 使右侧区域的子元素垂直排列 */
+  flex: 2; /* 右侧区域占据更多空间 */
+  border: 3px solid rgb(255, 255, 255);
+  
+}
+
+.top {
+  flex: 1; /* 上部区域占据一半空间 */
+  background-color: rgb(105, 151, 207); /* 背景色 */
+  color: rgb(5, 5, 5); /* 字体颜色 */
+  padding: 2px; /* 内边距 */
+}
+
+.bottom {
+  flex: 0 0 20b;  /* 下部区域占据30%空间 */
+  background-color: rgb(105, 151, 207); /* 背景色 */
+  color: rgb(5, 5, 5); /* 字体颜色 */
+  padding: 0px 0px 0px 26px;
+}
+.container-top {
+  display: flex;
+  flex-direction: column; /* 纵向排列 */
+}
+.top-row-top {
+  display: flex; /* 上面两个 div 作为一行 */
+}
+.top-left-top {
+  flex: 0 0 5%; /* 左侧小一点，占5% */
+  display: flex;
+  flex-direction: column; /* 左侧内容纵向排列 */
+  background-color: rgb(105, 151, 207);; /* 背景色 */
+  padding: 5px; /* 内边距 */
+  margin: 5px; /* 外边距 */
+}
+.top-right-top {
+  flex: 1; /* 右侧占用剩余空间 */
+  background-color: rgb(105, 151, 207);; /* 背景色 */
+  padding: 5px; /* 内边距 */
+  margin: 5px; /* 外边距 */
+  
+}
+.bottom-top {
+  background-color: rgb(105, 151, 207); /* 背景色 */
+ /*  padding: 20px; 内边距 */
+  margin: 0px; /* 外边距 */
+}
+
+.bottom-lower {
+  background-color: rgb(105, 151, 207); /* 背景色 */
+  padding: 2px; /* 内边距 */
+ /* margin: 0px;  外边距 */
+}
+.in-one-row {
+  display: flex;
+}
+
+
+.grid-columns {
+  width: 25%;
+  display: grid;
+  grid-auto-flow: column;
+  grid-gap: 2px;
+  justify-content: flex-end;
+  margin-bottom: 1px;
+  align-items: center;
+  justify-content:left;
+}
+
+.left-input {
+  width:70%;
+}
+
+.left-div-input-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+}
+
+.grid-columns-left-selector {
+  width: 100%;
+  display: grid;
+  grid-auto-flow: column;
+  grid-gap: 2px;
+
+  margin-bottom: 1px;
+}
+
+.top-button-top{
+  background-color: rgb(105, 151, 207);
+  align-items: right;
+  display: flex;
+  justify-content: space-between;
+}
+
+.neo-input:disabled {
+  background-color: #f0f0f0; /* 可选：设置背景色 */
+  color: black; /* 确保禁用状态下字体颜色为黑色 */
+}
+tr.selected {
+  background-color: #add8e6; /* 选中行的背景颜色 */
+}

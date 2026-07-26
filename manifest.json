@@ -1,0 +1,53 @@
+{
+    "hello-world": {
+        "hello-world.css": "hello-world.css",
+        "hello-world.html": "hello-world.html",
+        "hello-world.js": "hello-world.js",
+        "hello-world.json": "hello-world.json",
+        "libs": {
+            "external.js": "external.js",
+            "miniq.js": "miniq.js"
+        },
+        "themes": {
+            "blue.css": "blue.css",
+            "dark.css": "dark.css"
+        }
+    },
+    "hk-epd": {
+        ".vscode": {
+            "settings.json": "settings.json"
+        },
+        "CHANGELOG.md": "CHANGELOG.md",
+        "dist": {
+            "css": {
+                "neo": {
+                    "neo.css": "neo.css",
+                    "neo.min.css": "neo.min.css"
+                },
+                "workspaces": {
+                    "neo-workspaces.css": "neo-workspaces.css",
+                    "neo-workspaces.min.css": "neo-workspaces.min.css"
+                }
+            }
+        },
+        "hk-epd.css": "hk-epd.css",
+        "hk-epd.html": "hk-epd.html",
+        "hk-epd.js": "hk-epd.js",
+        "hk-epd.json": "hk-epd.json",
+        "libs": {
+            "dropdown.js": "dropdown.js",
+            "external.js": "external.js",
+            "hk-epd-config.js": "hk-epd-config.js",
+            "miniq.js": "miniq.js",
+            "tab.js": "tab.js",
+            "table-edit.js": "table-edit.js"
+        },
+        "LICENSE.md": "LICENSE.md",
+        "README.md": "README.md",
+        "themes": {
+            "blue.css": "blue.css",
+            "dark.css": "dark.css"
+        }
+    },
+    "hk-epd.zip": "hk-epd.zip"
+}

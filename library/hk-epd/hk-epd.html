@@ -1,0 +1,565 @@
+<div class="neo-widget widget--hk-epd">
+  <div class="neo-widget__header neo-icon-home">Call Records</div>
+  <div class="neo-widget__content neo-widget__content--indented" cc-scrollbar>
+    <div class="container">
+      <div class="left-side">
+        <div id="neo_tab">
+          <div class="neo-tabs neo-tabs--bordered neo-tabs--small">
+            <div class="neo-tabs__nav-scroll">
+              <ul class="neo-tabs__nav" role="menu">
+                <!--li class="neo-tabs__item ">
+                  <a aria-label="one" role="menuitem" tabindex="2">Advance Search</a>
+                </li-->
+                <li class="neo-tabs__item neo-tabs__item--active">
+                  <a aria-label="two" role="menuitem" tabindex="1">Current Call</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="neo-tabs__container tab-2 ">
+            <div class="left-div-input-label">
+              <label aria-label="Icon form">Title</label>
+              <div class="neo-select-container" style="width: 70%;">
+                <div class="grid-columns-left-selector">
+                  <div class="neo-select">
+                    <select name="color" ng-model="advSearchCriteria.title">
+                      <option value="Mr" selected>Mr</option>
+                      <option value="Miss">Miss</option>
+                      <option value="Ms">Ms</option>
+                      <option value="Mrs">Mrs</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="left-div-input-label">
+              <label aria-label="Icon form">Name</label>
+              <input class="neo-input left-input" role="textbox" aria-label="Input with left icon" style="width: 70%;"
+                ng-model="advSearchCriteria.name" />
+            </div>
+
+            <div class="left-div-input-label">
+              <label aria-label="Icon form">中文名</label>
+              <input class="neo-input left-input" role="textbox" aria-label="Input with right icon" style="width: 70%;"
+                ng-model="advSearchCriteria.name_cn" />
+            </div>
+            <div class="left-div-input-label">
+              <label aria-label="Icon form">Email</label>
+              <input class="neo-input left-input" role="textbox" aria-label="Input with right icon" style="width: 70%;"
+                ng-model="advSearchCriteria.email" />
+            </div>
+            <div class="left-div-input-label">
+              <label aria-label="Icon form">From</label>
+              <input class="neo-input left-input" type="date" id="dateInput" style="width: 70%;"
+                ng-model="advSearchCriteria.date_from" />
+            </div>
+            <div class="left-div-input-label">
+              <label aria-label="Icon form"></label>
+              <input class="neo-input left-input" type="time" id="dateInput" style="width: 70%;"
+                ng-model="advSearchCriteria.time_from" />
+            </div>
+            <div class="left-div-input-label">
+              <label aria-label="Icon form">To</label>
+              <input class="neo-input left-input" type="date" id="dateInput" style="width: 70%;"
+                ng-model="advSearchCriteria.date_end" />
+            </div>
+            <div class="left-div-input-label">
+              <label aria-label="Icon form"></label>
+              <input class="neo-input left-input" type="time" id="dateInput" style="width: 70%;"
+                ng-model="advSearchCriteria.time_end" />
+            </div>
+            <div class="left-div-input-label">
+              <label aria-label="Icon form">Agent</label>
+              <input class="neo-input left-input" role="textbox" aria-label="Input with right icon" style="width: 70%;"
+                ng-model="advSearchCriteria.agent" />
+            </div>
+            <div class="left-div-input-label">
+              <label aria-label="Icon form">Media</label>
+              <div class="neo-select-container" style="width: 70%;">
+                <div class="grid-columns-left-selector">
+                  <div class="neo-select">
+                    <select name="color">
+                      <option selected>Phone</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="left-div-input-label">
+              <label aria-label="Icon form">Dir</label>
+              <div class="neo-select-container" style="width: 70%;">
+                <div class="grid-columns-left-selector">
+                  <div class="neo-select">
+                    <select name="dir" ng-model="advSearchCriteria.dir">
+                      <option value="In" selected>In</option>
+                      <option value="Out">Out</option>
+
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="left-div-input-label">
+              <label aria-label="Icon form">Caller ID</label>
+              <input class="neo-input left-input" role="textbox" aria-label="Input with left icon" style="width: 70%;"
+                ng-model="advSearchCriteria.caller_id" />
+            </div>
+            <div class="left-div-input-label">
+              <label aria-label="Icon form">Case ID</label>
+              <input class="neo-input left-input" role="textbox" aria-label="Input with left icon" style="width: 70%;"
+                ng-model="advSearchCriteria.case_id" />
+            </div>
+            <div class="left-div-input-label">
+              <label aria-label="Icon form">Language</label>
+              <div class="neo-select-container" style="width: 70%;">
+                <div class="grid-columns-left-selector">
+                  <div class="neo-select">
+                    <select name="language" ng-model="advSearchCriteria.language">
+                      <option selected value="Cantonese">Cantonese</option>
+                      <option value="English">English</option>
+                      <option value="Mandarin">Mandarin</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="neo-button-group right-float" style="padding:5px;">
+              <button class="neo-btn neo-btn--success" role="button" title="Search" ng-click="advSearch()">
+                Search
+              </button>
+              <button class=" neo-btn neo-btn--primary" role="button" title="Clear" ng-click="advClear()">
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <div class="neo-tabs__container  neo-tabs__container--active">
+            <div class="left-div-input-label">
+              <label aria-label="Icon form">Date Time</label>
+              <input class="neo-input left-input" role="textbox" aria-label="Input with left icon"
+                style="width: 70%;color: black;" ng-model="curCalDateTime" disabled />
+            </div>
+            <div class="left-div-input-label">
+              <label aria-label="Icon form">Media</label>
+              <input class="neo-input left-input" role="textbox" aria-label="Input with left icon"
+                style="width: 70%;color: black;" ng-model="curCalMedia" disabled />
+            </div>
+            <div class="left-div-input-label">
+              <label aria-label="Icon form">Direction</label>
+              <input class="neo-input left-input" role="textbox" aria-label="Input with left icon"
+                style="width: 70%;color: black;" ng-model="curCalDir" disabled />
+            </div>
+            <div class="left-div-input-label">
+              <label aria-label="Icon form">Caller/Callee</label>
+              <input class="neo-input left-input" role="textbox" aria-label="Input with left icon"
+                style="width: 70%;color: black;" ng-model="curCalCallerID" disabled />
+            </div>
+
+            <div class="left-div-input-label">
+              <label aria-label="Icon form">Agent</label>
+              <input class="neo-input left-input" role="textbox" aria-label="Input with left icon"
+                style="width: 70%;;color: black;" ng-model="curCalAgentID" disabled />
+            </div>
+            <div class="left-div-input-label">
+              <label aria-label="Icon form">Wrapup Code</label>
+              <div class="neo-select-container" style="width: 70%;">
+                <div class="grid-columns-left-selector">
+                  <div class="neo-select">
+                    <select name="wrapupcode" ng-model="curWrapupCode"
+                      ng-options="wrapupcode.name for wrapupcode in wrapupcodes">
+                      <option value=""></option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="left-div-input-label">
+              <label aria-label="Icon form">ACD Group</label>
+              <input class="neo-input left-input" role="textbox" aria-label="Input with left icon" style="width: 70%;"
+                ng-model="curCalACDGroup" disabled />
+            </div>
+            <div class="left-div-input-label">
+              <label aria-label="Icon form">Title</label>
+              <div class="neo-select-container" style="width: 70%;">
+                <div class="grid-columns-left-selector">
+                  <div class="neo-select">
+                    <select name="color" ng-model="curCalGender">
+                      <option value="Mr" selected>Mr</option>
+                      <option value="Mrs">Mrs</option>
+                      <option value="Miss">Miss</option>
+                      <option value="Ms">Ms</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="left-div-input-label">
+              <label aria-label="Icon form">Language</label>
+              <input class="neo-input left-input" role="textbox" aria-label="Input with left icon" style="width: 70%;"
+                ng-model="curCalLang" disabled />
+
+            </div>
+            <div class="left-div-input-label">
+              <label aria-label="Icon form">Name</label>
+              <input class="neo-input left-input" role="textbox" aria-label="Input with left icon" style="width: 70%;"
+                ng-model="curCalName" />
+            </div>
+            <div class="left-div-input-label">
+              <label aria-label="Icon form">中文名</label>
+              <input class="neo-input left-input" role="textbox" aria-label="Input with left icon" style="width: 70%;"
+                ng-model="curCalNameCN" />
+            </div>
+            <div class="left-div-input-label">
+              <label aria-label="Icon form">Tel(M)</label>
+              <input class="neo-input left-input" role="textbox" aria-label="Input with left icon" style="width: 70%;"
+                ng-model="curCalTelM" />
+            </div>
+            <div class="left-div-input-label">
+              <label aria-label="Icon form">Tel(D)</label>
+              <input class="neo-input left-input" role="textbox" aria-label="Input with left icon" style="width: 70%;"
+                ng-model="curCalTelD" />
+            </div>
+            <div class="left-div-input-label">
+              <label aria-label="Icon form">Tel(N)</label>
+              <input class="neo-input left-input" role="textbox" aria-label="Input with left icon" style="width: 70%;"
+                ng-model="curCalTelN" />
+            </div>
+            <div class="left-div-input-label">
+              <label aria-label="Icon form">Fax</label>
+              <input class="neo-input left-input" role="textbox" aria-label="Input with left icon" style="width: 70%;"
+                ng-model="curCalFax" />
+            </div>
+            <div class="left-div-input-label">
+              <label aria-label="Icon form">Email</label>
+              <input class="neo-input left-input" role="textbox" aria-label="Input with left icon" style="width: 70%;"
+                ng-model="curCalEmail" />
+            </div>
+            <div class="neo-button-group right-float" style="padding:5px;">
+              <button class=" neo-btn neo-btn--primary" role="button" title="New Case" ng-click="curCalNewCase()">
+                New Case
+              </button>
+              <button class="neo-btn neo-btn--success" role="button" title="Save" ng-click="saveCurCalInfo()">
+                Save
+              </button>
+              <button class=" neo-btn neo-btn--primary" role="button" title="Clear" ng-click="clearCurCalInfo()">
+                Clear
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="right-side">
+        <div class="top">
+          <div class="container-top">
+            <div class="top-button-top">
+              <div>
+                <label style="font-size: 22px;">Caller Information</label>
+              </div>
+              <div>
+                <button class=" neo-btn neo-btn--primary" role="button" title=" IEES Search" ng-click="pcmsSearch()">
+                  IEES Search
+                </button>
+                <button class=" neo-btn neo-btn--primary" role="button" title="New Case" ng-click="searchNewCase()">
+                  New Case
+                </button>
+              </div>
+            </div>
+            <div class="top-row-top">
+              <div class="top-left-top">
+                <div ng-repeat="option in options">
+                  <input type="radio" name="title" ng-value="option.value" role="radio" ng-model="searchCriteria.title"
+                    aria-checked="false" />
+                  <label for="radio1">{{option.label}}</label>
+                </div>
+              </div>
+              <div class="top-right-top">
+                <div class="in-one-row">
+                  <div class="grid-columns neo-form-control" style="margin-bottom:0px;">
+                    <label for="input-name-grid" class="grid-columns__label grid-columns__label--right"
+                      aria-label="name">Name:</label>
+                    <input class="neo-input" id="input-name-grid" aria-label="name" role="textbox"
+                      ng-model="searchCriteria.name" />
+                  </div>
+                  <div class="grid-columns neo-form-control" style="margin-bottom:0px;">
+                    <label for="input-name-grid" class="grid-columns__label grid-columns__label--right"
+                      aria-label="name">Fax:</label>
+                    <input class="neo-input" id="input-name-grid" aria-label="name" role="textbox"
+                      ng-model="searchCriteria.fax" />
+                  </div>
+                  <div class="grid-columns neo-form-control" style="margin-bottom:0px;">
+                    <label for="input-name-grid" class="grid-columns__label grid-columns__label--right"
+                      aria-label="name">Agent:</label>
+                    <input class="neo-input" id="input-name-grid" aria-label="name" role="textbox"
+                      ng-model="searchCriteria.agent" />
+                  </div>
+                  <!-- <div class="grid-columns neo-form-control" style="margin-bottom:0px;" > 
+                    <label for="input-name-grid" class="grid-columns__label grid-columns__label--right"
+                      aria-label="name">ACD Group:</label>
+                    <input class="neo-input" id="input-name-grid" aria-label="name" role="textbox"
+                      ng-model="searchCriteria.acd_group" />
+                  </div> -->
+                  <div class="grid-columns neo-form-control" style="margin-bottom:0px;">
+
+                  </div>
+                  <div class="grid-columns neo-form-control" style="margin-bottom:0px;">
+
+                  </div>
+                  <div class="grid-columns neo-form-control" style="margin-bottom:0px;">
+
+                  </div>
+                  <!-- <div class="grid-columns neo-form-control" style="margin-bottom:0px;" > 
+                    <label for="input-name-grid" class="grid-columns__label grid-columns__label--right"
+                      aria-label="name">ACD Group:</label>
+                    <input class="neo-input" id="input-name-grid" aria-label="name" role="textbox"
+                      ng-model="searchCriteria.acd_group" />
+                  </div> -->
+
+                </div>
+                <div class="in-one-row">
+                  <div class="grid-columns neo-form-control" style="margin-bottom:0px;">
+                    <label for="input-name-grid" class="grid-columns__label grid-columns__label--right"
+                      aria-label="name">中文姓名:</label>
+                    <input class="neo-input" id="input-name-grid" aria-label="name" role="textbox"
+                      ng-model="searchCriteria.name_cn" />
+                  </div>
+                  <div class="grid-columns neo-form-control" style="margin-bottom:0px;">
+                    <label for="input-name-grid" class="grid-columns__label grid-columns__label--right"
+                      aria-label="name">Email:</label>
+                    <input class="neo-input" id="input-name-grid" aria-label="name" role="textbox"
+                      ng-model="searchCriteria.email" />
+                  </div>
+
+                  <div class="grid-columns neo-form-control" style="margin-bottom:0px;">
+                    <label for="input-name-grid" class="grid-columns__label grid-columns__label--right"
+                      aria-label="name">Media:</label>
+                    <input class="neo-input" id="input-name-grid" aria-label="name" role="textbox"
+                      ng-model="searchCriteria.media" />
+                  </div>
+                  <div class="grid-columns neo-form-control" style="margin-bottom:0px;">
+                    <label for="input-name-grid" class="grid-columns__label grid-columns__label--right"
+                      aria-label="name">Caller ID:</label>
+                    <input class="neo-input" id="input-name-grid" aria-label="name" role="textbox"
+                      ng-model="searchCriteria.caller_id" />
+                  </div>
+                  <!-- <div class="grid-columns neo-form-control" style="margin-bottom:0px;" hidden>
+                    <label for="input-name-grid" class="grid-columns__label grid-columns__label--right"
+                      aria-label="name">Caller ID:</label>
+                    <input class="neo-input" id="input-name-grid" aria-label="name" role="textbox"
+                      ng-model="searchCriteria.caller_id" />
+                  </div> -->
+
+                  <div class="grid-columns neo-form-control" style="margin-bottom:0px;">
+
+                  </div>
+                  <div class="grid-columns neo-form-control" style="margin-bottom:0px;">
+
+                  </div>
+                </div>
+                <div class="in-one-row">
+
+                  <div class="grid-columns neo-form-control" style="margin-bottom:0px;">
+                    <label for="input-name-grid" class="grid-columns__label grid-columns__label--right"
+                      aria-label="name">Phone:</label>
+                    <input class="neo-input" id="input-name-grid" aria-label="name" role="textbox"
+                      ng-model="searchCriteria.tel_m" />
+                  </div>
+                  <div class="grid-columns neo-form-control" style="margin-bottom:0px;">
+                    <label for="input-name-grid" class="grid-columns__label grid-columns__label--right"
+                      aria-label="name">Case ID:</label>
+                    <input class="neo-input" id="input-name-grid" aria-label="name" role="textbox"
+                      ng-model="searchCriteria.case_id" />
+                  </div>
+                  <div class="grid-columns neo-form-control" style="margin-bottom:0px;">
+                    <label for="input-name-grid" class="grid-columns__label grid-columns__label--right"
+                      aria-label="name">Call ID:</label>
+                    <input class="neo-input" id="input-name-grid" aria-label="name" role="textbox"
+                      ng-model="searchCriteria.call_id" />
+                  </div>
+                  <div class="grid-columns neo-form-control" style="margin-bottom:0px;">
+                    <label for="input-name-grid" class="grid-columns__label grid-columns__label--right"
+                      aria-label="name">From:</label>
+                    <input class="neo-input" id="input-name-grid" aria-label="name" role="textbox" type="datetime-local"
+                      ng-model="searchCriteria.date_from" />
+                  </div>
+                  <div class="grid-columns neo-form-control" style="margin-bottom:0px;">
+                    <label for="input-name-grid" class="grid-columns__label grid-columns__label--right"
+                      aria-label="name">To:</label>
+                    <input class="neo-input" id="input-name-grid" aria-label="name" role="textbox" type="datetime-local"
+                      ng-model="searchCriteria.date_end" />
+                  </div>
+                  <div class="grid-columns neo-form-control" style="margin-bottom:0px;">
+                    &nbsp;&nbsp;&nbsp;
+                    <button class="neo-btn neo-btn--success" role="button" title="Search" ng-click="search()">
+                      Search
+                    </button>
+                    &nbsp;&nbsp;
+                    <button class="neo-btn neo-btn--success" role="button" title="Reminder"
+                      ng-click="reminder()">Reminder</button>
+                    &nbsp;&nbsp;
+
+                    <button class="neo-btn neo-btn--primary" role="button" title="Clear" ng-click="clear()">
+                      Clear
+                    </button>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+            <div class="bottom-top">
+              <div class="top-button-top">
+                <div>
+                  <label style="font-size: 22px;">Search Result {{ callInfoResults.length }}</label>
+                </div>
+                <div>
+                  <button class="neo-btn neo-btn--secondary" role="button" ng-click="exportToCSV()"
+                    style="display: none;">
+                    Export
+                  </button>
+                  <button class="neo-btn neo-btn--secondary" role="button" ng-click="newFollowup()">
+                    Details
+                  </button>
+                  <button class="neo-btn neo-btn--secondary" role="button" ng-click="showDetail()"
+                    style="display: none;">
+                    Details
+                  </button>
+                </div>
+              </div>
+              <div class="neo-table__container--sticky table--sticky" style="height: 500px;overflow-y: auto;">
+                <table id="neo-edit-table-example" class="neo-table neo-table--hover">
+                  <thead>
+                    <tr>
+                      <th>Date Time</th>
+                      <th>Media</th>
+                      <th>Dir</th>
+                      <th>Agent</th>
+                      <th>Caller/Callee ID</th>
+                      <th>Case ID</th>
+                      <th>Title</th>
+                      <th>Name</th>
+                      <th>中文名</th>
+                      <th>Tel(M)</th>
+                      <th>Tel(D)</th>
+                      <th>Tel(N)</th>
+                      <th>Fax</th>
+                      <th>Email</th>
+                      <th>ACD Group</th>
+                      <th>Language</th>
+                      <th>Call ID</th>
+                      <th>Wrapup Code</th>
+                      <th>Old Case ID</th>
+                      <th style="width: 60px;"></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr ng-class="{'selected': selectedIndex === $index}" ng-repeat="item in callInfoResults"
+                      ng-click="selectCallInfo(item.case_id);selectRow($index);getSelectedRecord($index);"
+                      ng-init="($last && bindEditBtn()) ">
+                      <td id="call_date_time">{{ item.call_date_time | formatDBDateTime }}</td>
+                      <td>{{ item.media }}</td>
+                      <td>{{ item.dir }}</td>
+                      <td>{{ item.agent }}</td>
+                      <td>{{ item.caller_id }}</td>
+                      <!-- <td>{{ item.case_id }}</td> -->
+                      <td ng-bind-html="item.case_id"></td>
+                      <td id="title" data-type="select">{{ item.title }}</td>
+                      <td id="name" data-type="input">{{ item.name }}</td>
+                      <td id="name_cn" data-type="input">{{ item.name_cn }}</td>
+                      <td id="tel_m" data-type="input">{{ item.tel_m }}</td>
+                      <td id="tel_d" data-type="input">{{ item.tel_d }}</td>
+                      <td id="tel_n" data-type="input">{{ item.tel_n }}</td>
+                      <td id="fax" data-type="input">{{ item.fax }}</td>
+                      <td id="email" data-type="input">{{ item.email }}</td>
+
+                      <td>{{ item.acd_group }}</td>
+                      <td>{{ item.language }}</td>
+                      <td id="call_id">{{ item.call_id }}</td>
+                      <td id="wrapup_code" data-type="select">{{ item.wrapup_code }}</td>
+
+                      <td>{{item.case_id_old}}</td>
+                      <td>
+                        <div class="neo-button-group js-standard-mode" style="display: flex;"><button role="button"
+                            title="Edit Button" class="neo-btn neo-btn--secondary neo-icon-copy js-edit-btn"></button>
+
+                        </div>
+                        <div class="neo-button-group js-edit-mode" style="display: none;"><button role="button"
+                            title="Cancel Button" class="neo-btn neo-btn-warning neo-icon-end js-cancel-btn"></button>
+                          <button role="button" title="Complete Button"
+                            class="neo-btn neo-btn--success neo-icon-accept js-complete-btn"></button>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-lower">
+          <div class="top-button-top">
+            <div>
+              <label style="font-size: 22px;">Case ID {{case_id_disp}}</label>
+            </div>
+            <div>
+              <button class="neo-btn neo-btn--secondary" role="button" ng-click="dissociateCase()">
+                Dissociate
+              </button>
+              <button class="neo-btn neo-btn--secondary" role="button" style="display: none;">
+                View
+              </button>
+            </div>
+          </div>
+          <div class="in-one-row">
+            <div class="neo-table__container--sticky table--sticky" style="height: 250px;">
+              <table class="neo-table">
+                <thead>
+                  <tr>
+                    <th>Date Time</th>
+                    <th>Media</th>
+                    <th>Dir</th>
+                    <th>Agent</th>
+                    <th>Caller ID</th>
+                    <th>Case ID</th>
+                    <th>Title</th>
+                    <th>Name</th>
+                    <th>中文名</th>
+                    <th>Tel(M)</th>
+                    <th>Tel(D)</th>
+                    <th>Tel(N)</th>
+                    <th>Fax</th>
+                    <th>Email</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr ng-repeat="caseInfo in callInfoResultsByCaseId">
+                    <td>{{ caseInfo.call_date_time | formatDBDateTime }}</td>
+                    <td>{{ caseInfo.media }}</td>
+                    <td>{{ caseInfo.dir }}</td>
+                    <td>{{ caseInfo.agent }}</td>
+                    <td>{{ caseInfo.caller_id }}</td>
+                    <td>{{ caseInfo.case_id }}</td>
+                    <td>{{ caseInfo.title }}</td>
+                    <td>{{ caseInfo.name }}</td>
+                    <td>{{ caseInfo.name_cn }}</td>
+                    <td>{{ caseInfo.tel_m }}</td>
+                    <td>{{ caseInfo.tel_d }}</td>
+                    <td>{{ caseInfo.tel_n }}</td>
+                    <td>{{ caseInfo.fax }}</td>
+                    <td>{{ caseInfo.email }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    let tab = Tabs({ el: "#neo_tab" });
+    tab.init();
+
+  </script>
+</div>
